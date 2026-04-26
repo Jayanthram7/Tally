@@ -1,0 +1,6 @@
+[#Key: HelpButton]
+        Title   		: $$LocaleString:"Advent Systems"
+        Key     		: F1
+        Action			: PopUpMenu	: Help TopMenu
+        Width			: 10.2% Screen
+        KeyVerticalAlign: Centre

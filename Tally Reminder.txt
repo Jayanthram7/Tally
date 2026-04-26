@@ -1,0 +1,220 @@
+;; ============================================================
+;; TDL : Set Reminders & Alerts
+;; Alt + 9 to open
+;;
+;; DATE SOLUTION:
+;;   ReminderDate stored as String UDF (not Date type).
+;;   Field uses plain Name Field -> no period restriction,
+;;   no Control, no validation. User types any text freely:
+;;   e.g. 4-Nov-2026, 20-4-2026, 15/6/2026, "Next Monday"
+;;   Width : 12 gives enough room to see full text while typing.
+;; ============================================================
+
+;; -----------------------------------------------------------
+;; SECTION 1 : Custom Style
+;; -----------------------------------------------------------
+
+[Style : SR Title Style]
+    Use    : Normal Bold
+    Height : Grow 20%
+
+;; -----------------------------------------------------------
+;; SECTION 2 : Aggregate UDF
+;; ReminderDate changed to String -> accepts any date text
+;; -----------------------------------------------------------
+
+[System : UDF]
+ReminderEntry : Aggregate : 30000
+ReminderTitle : String    : 30001
+ReminderDate  : String    : 30002
+
+;; -----------------------------------------------------------
+;; SECTION 3 : Button (Alt + 9 on top bar)
+;; -----------------------------------------------------------
+
+[Button : SetRemindersBtn]
+    Title  : "Set Reminders"
+    Key    : Alt + 9
+    Action : Alter : SetRemindersReport
+
+[#Menu : Gateway of Tally]
+    Add : Buttons : SetRemindersBtn
+
+;; -----------------------------------------------------------
+;; SECTION 4 : Report
+;; -----------------------------------------------------------
+
+[Report : SetRemindersReport]
+    Form   : SetRemindersForm
+    Title  : "Set Reminders & Alerts"
+    Object : Company
+
+;; -----------------------------------------------------------
+;; SECTION 5 : Form
+;; -----------------------------------------------------------
+
+[Form : SetRemindersForm]
+    Parts     : SRTitlePart, SRGridPart, SRFooterPart
+    Width     : 55% Page
+    Height    : 75% Page
+    Space Top : 0
+    Buttons   : SRAcceptBtn, SRDeleteBtn, SRQuitBtn
+
+;; -----------------------------------------------------------
+;; SECTION 6 : Green Title Bar
+;; -----------------------------------------------------------
+
+[Part : SRTitlePart]
+    Lines     : SRTitleLine
+    Width     : 55% Page
+    Space Top : 0
+
+[Line : SRTitleLine]
+    Fields    : SRTitleField
+    Space Top : 0
+
+[Field : SRTitleField]
+    Use        : Name Field
+    Set as     : "Reminders & Alerts"
+    FullWidth  : Yes
+    Align      : Centre
+    Style      : SR Title Style
+    Color      : White
+    Background : Dark Green
+    Skip       : Yes
+
+;; -----------------------------------------------------------
+;; SECTION 7 : Data Grid
+;; -----------------------------------------------------------
+
+[Part : SRGridPart]
+    Lines    : SRHeaderLine, SRDetailLine
+    Repeat   : SRDetailLine : ReminderEntry
+    Break On : $$IsEmpty:$ReminderTitle
+    Scroll   : Vertical
+    Width    : 55% Page
+    Border   : Thin Box
+    On : Focus : Yes : Part End
+
+;; --- Column Headers ---
+
+[Line : SRHeaderLine]
+    Fields : SRHdrSrNo, SRHdrTitle, SRHdrDate
+
+[Field : SRHdrSrNo]
+    Use    : Name Field
+    Set as : "Item"
+    Width  : 6
+    Align  : Centre
+    Style  : Normal Bold
+    Border : Thin Box
+
+[Field : SRHdrTitle]
+    Use    : Name Field
+    Set as : "Reminder Title"
+    Width  : 40
+    Align  : Centre
+    Style  : Normal Bold
+    Border : Thin Box
+
+[Field : SRHdrDate]
+    Use       : Name Field
+    Set as    : "Reminder Date"
+    Width     : 12
+    Align     : Centre
+    Style     : Normal Bold
+    Border    : Thin Box
+    FullWidth : Yes
+
+;; --- Detail Lines ---
+
+[Line : SRDetailLine]
+    Fields : SRDetSrNo, SRDetTitle, SRDetDate
+
+[Field : SRDetSrNo]
+    Use    : Number Field
+    Set as : $$Line
+    Skip   : Yes
+    Width  : 6
+    Align  : Right
+    Border : Thin Box
+
+[Field : SRDetTitle]
+    Use     : Name Field
+    Storage : ReminderTitle
+    Width   : 40
+    Border  : Thin Box
+
+;; ReminderDate is now String UDF -> Name Field has no date
+;; validation or period Control. User types freely:
+;; 4-Nov-2026, 20-4-2026, 15/6/2026 — anything accepted.
+[Field : SRDetDate]
+    Use     : Name Field
+    Storage : ReminderDate
+    Width   : 12
+    Border  : Thin Box
+    FullWidth : Yes
+
+;; -----------------------------------------------------------
+;; SECTION 8 : Footer
+;; -----------------------------------------------------------
+
+[Part : SRFooterPart]
+    Lines  : SRFooterLine1, SRFooterLine2, SRFooterLine3
+    Width  : 55% Page
+    Border : Thin Box
+
+[Line : SRFooterLine1]
+    Fields : SRFooterCompany
+
+[Field : SRFooterCompany]
+    Use       : Name Field
+    Set as    : "Advent Systems"
+    FullWidth : Yes
+    Align     : Centre
+    Style     : Normal Bold
+    Skip      : Yes
+
+[Line : SRFooterLine2]
+    Fields : SRTaglineCompany
+
+[Field : SRTaglineCompany]
+    Use       : Name Field
+    Set as    : "(5* Certified Partner)"
+    FullWidth : Yes
+    Align     : Centre
+    Skip      : Yes
+
+[Line : SRFooterLine3]
+    Fields : SRFooterContact
+
+[Field : SRFooterContact]
+    Use       : Name Field
+    Set as    : "Contact - 98422 76297"
+    FullWidth : Yes
+    Align     : Centre
+    Skip      : Yes
+
+;; -----------------------------------------------------------
+;; SECTION 9 : Buttons
+;; -----------------------------------------------------------
+
+[Button : SRAcceptBtn]
+    Title  : "A: Accept"
+    Key    : Alt + A
+    Action : Form Accept
+
+[Button : SRDeleteBtn]
+    Title    : "D: Delete Row"
+    Key      : Alt + D
+    Action   : Field Erase
+    Inactive : $$IsEmpty:#SRDetTitle
+
+[Button : SRQuitBtn]
+    Title  : "Q: Quit"
+    Key    : Escape
+    Action : Form Reject
+
+;; ============================================================
+;; END OF TDL : SetReminders.tdl
+;; ============================================================
