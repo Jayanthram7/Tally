@@ -1,0 +1,151 @@
+[Button : Tally Support CONTACT]
+    Title  : "Tally Support"
+    Key    : Alt + 9
+    Action : Display: Tally Support
+	Color: Red
+	Style: Normal Bold
+	
+[#Key: HelpButton]
+        Title   		: $$LocaleString:"Jayanthram K"
+        Key     		: F1
+        Action			: PopUpMenu	: Help TopMenu
+        Width			: 10.2% Screen
+        KeyVerticalAlign: Centre
+[#Menu: Help TopMenu]
+	Add : Key Item : At End : Tally Support - CONTACT : C : Display : Tally Support
+[#Menu : Gateway of Tally]
+    Add : Buttons :At End: Tally Support CONTACT
+
+[#Menu: Gateway of Tally]
+	
+	Add: Item: BLANK
+    Add : Key Item : At End : Tally Support - CONTACT : C : Display : Tally Support
+	
+
+[Report: Tally Support]
+    Form : Company Details Form
+
+[Form: Company Details Form]
+    Width : 50% Screen
+    Height : 50% Screen
+    Parts : Support Heading Part, Company Title Part, Company Tagline Part, Contact Details Part
+
+[Part: Support Heading Part]
+    Line : Support Heading Line
+    Width : 50% Screen
+
+[Line: Support Heading Line]
+    Field : Support Heading Field
+    Height : 5% Screen
+
+[Field: Support Heading Field]
+    Use : Name Field
+    Set as : "Your Tally - Sold and Supported by"
+    Width : 50% Screen
+    Align : Centre
+    Style : Normal Bold
+
+[Part: Company Title Part]
+    Line : Company Title Line
+    Width : 50% Screen
+
+[Line: Company Title Line]
+    Field : Company Title Field
+    Height : 7% Screen
+    Local : Field : Company Title Field : Background Color : Aqua
+    Local : Field : Company Title Field : Width : 50% Screen
+
+[Field: Company Title Field]
+    Use : Name Field
+    Set as : "ADVENT SYSTEMS - COIMBATORE"
+    Width : 50% Screen
+    Align : Centre
+    Style : Extra Large Bold 
+    Background : Released Blue
+
+[Part: Company Tagline Part]
+    Line : Company Tagline Line
+    Width : 50% Screen
+
+[Line: Company Tagline Line]
+    Field : Company Tagline Field
+    Height : 5% Screen
+
+[Field: Company Tagline Field]
+    Use : Name Field
+    Set as : "(5* Certified Partner Of Tally)"
+	Background: Yellow
+    Width : 50% Screen
+    Align : Centre
+    Style : Normal Bold
+	Border: Thick Bottom
+
+[Part: Contact Details Part]
+    Line : Contact Details Heading, Support Desk Line, Mobile No Line, CEO Line, Email ID Line, Website Line
+    Width : 50% Screen
+
+[Line: Contact Details Heading]
+    Field : Contact Details Field
+    Height : 5% Screen
+
+[Field: Contact Details Field]
+    Use : Name Field
+    Set as : "Contact Details"
+    Width : 50% Screen
+    Align : Centre
+    Style : Large Bold
+
+[Line: Support Desk Line]
+    Field : Support Desk Field
+    Height : 5% Screen
+
+[Field: Support Desk Field]
+    Use : Name Field
+    Set as : "Support Desk : 0422 2576297 / 2590857 / 2573231 / 2573248"
+    Width : 50% Screen
+    Align : Centre
+    Style : Normal Bold
+
+[Line: Mobile No Line]
+    Field : Mobile No Field
+    Height : 5% Screen
+
+[Field: Mobile No Field]
+    Use : Name Field
+    Set as : "Mobile Nos.: 98422 12641 / 98424 12641 / 98428 12641"
+    Width : 50% Screen
+    Align : Centre
+    Style : Normal Bold
+
+[Line: CEO Line]
+    Field : CEO Field
+    Height : 5% Screen
+
+[Field: CEO Field]
+    Use : Name Field
+    Set as : "CEO / Accounts: 98422 76297 / 99655 73231"
+    Width : 50% Screen
+    Align : Centre
+    Style : Normal Bold
+
+[Line: Email ID Line]
+    Field : Email ID Field
+    Height : 5% Screen
+
+[Field: Email ID Field]
+    Use : Name Field
+    Set as : "Email Id : adventsystems@gmail.com"
+    Width : 50% Screen
+    Align : Centre
+    Style : Normal Bold
+
+[Line: Website Line]
+    Field : Website Field
+    Height : 5% Screen
+
+[Field: Website Field]
+    Use : Name Field
+    Set as : "Website : www.adventsystems.in"
+    Width : 50% Screen
+    Align : Centre
+    Style : Normal Bold

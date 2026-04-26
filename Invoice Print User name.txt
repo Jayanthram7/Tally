@@ -1,0 +1,29 @@
+;;-----------------------------------------------
+;; Step 1: Define the Field to display User Name
+;;-----------------------------------------------
+[Field : My User Name Field]
+Use       : Name Field
+Set As    : $$CmpUserName
+Width     : 30
+Align     : Left
+;;-----------------------------------------------
+;; Step 2: Define the Line containing the Field
+;;-----------------------------------------------
+[Line : My User Name Line]
+Left Fields : My User Name Field
+;;-----------------------------------------------
+;; Step 3: Define the Part containing the Line
+;;-----------------------------------------------
+[Part : My User Name Part]
+Lines     : My User Name Line
+Space Left : 0
+Space Top  : 0
+;;-----------------------------------------------
+;; Step 4: Modify the Invoice Form to include
+;; the new Part at the Top
+;;-----------------------------------------------
+[#Form : Comprehensive Invoice]
+Add : Top Parts : My User Name Part
+
+[#Form : Simple Printed Invoice]
+Add : Top Parts : My User Name Part
